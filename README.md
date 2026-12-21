@@ -12,3 +12,5 @@ Everything is in `index.html`: the page, all of Tanach, the English and the font
 - English: JPS 1917, public domain.
 - Name meanings matched with the Open Scriptures Hebrew Bible, CC BY 4.0, and Strong's dictionary.
 - Fonts: Assistant and Noto Serif Hebrew, SIL Open Font License 1.1.
+- Name meanings are linked on the page to their sources, mainly Chabad.org, Aish and Behind the Name.
+- Yiddish and Mizrachi spellings were checked against the name lists in the *Beit Shmuel* (on Sefaria) where the name appears there. This is not guidance for writing a get or ketubah.
