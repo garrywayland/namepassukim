@@ -1,0 +1,49 @@
+# Verse for your name
+
+A static page that finds Tanach verses for a Hebrew name, for the custom of saying one at the end of the Amidah.
+Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`, root folder). Pushing to `main` deploys.
+
+## Rules
+
+- `index.html` in the root is **generated**. Edit `src/index.html` or `data/`, then build. Commit both.
+- One self-contained file: no framework, no CDN, no server, no API key. It must open from disk and work offline. Only the Sefaria button uses the network, and only when pressed.
+- `verses.json`, `english.json`, `siddur.json`, `lemmas.json` and `names.json` refer to verses by **row number**. Never add, remove or reorder rows in `verses.json`.
+- Keep the localStorage keys `vfn-saved` and `vfn-last` and their shapes, or migrate them. People have saved verses.
+- Escape all text put into HTML with `esc()`. Text from Sefaria goes through `plain()` and `textContent`.
+- Don't invent name meanings or spellings. Each meaning needs a source link in `s`; leave `m` out if none is found.
+- British spelling in the interface. Write G-d and Hashem in English text.
+
+## Commands
+
+    python3 tools/build_names.py   # after editing data/names-source.json or verse ratings
+    python3 tools/build.py         # always, writes index.html
+    python3 tools/test.py          # needs playwright; set CHROME=/path/to/chrome if needed
+
+## Files
+
+- `src/index.html`: all markup, CSS and script. `/*FONTS*/` and `TANACH_DATA` are filled in by the build.
+- `data/verses.json`: 23,204 rows of `[book, chapter, verse, Hebrew, tone, score]`. Book is an index into the list `B` in the script. Tone: 0 harsh, 1 plain, 2 warm. Qere reading, no cantillation, Sefaria's verse numbering (Joshua 21:36-37 omitted, as Sefaria has no text there).
+- `data/english.json`: JPS 1917, same row order.
+- `data/siddur.json`: rows of the 106 verses in a modern siddur's list (pp. 718-720). Its footnote prints Psalms 77:7 for the resh-tav verse; the verse quoted is 77:17, which is what we use.
+- `data/names-source.json`: **edit names here.** `en` spellings (comma and space between), `he`, `alt` spellings, `m` meaning, `w` related Hebrew words shown to users, `strongs` numbers that find hint verses, `pin` verses to put first, `s` `[site, url]` sources, `bs` `[spelling, url]` in the Beit Shmuel.
+- `data/names.json`: generated from it.
+- `data/lemmas.json`: Strong's number to rows and word forms, from the Open Scriptures Hebrew Bible. The commonest words are left out.
+
+## How it works
+
+- `compute()` fills `R`, one map per way of matching: `ends`, `inside`, `hint`, `hidden`, `letters`. Final letters are normalised by `norm()`.
+- `heb()` highlights the letters, `stage()` shows one verse, `draw()` draws the list.
+- `known()` picks the name entry. Spellings can belong to two names (Rachel and Rochel), so the English box decides.
+- `sef()` calls Sefaria's public API: `/api/v3/texts/` and `/api/links/`.
+- `paint()` draws the download page on a canvas in units of 1/1000 of its width and shrinks the text to fit. `pdfBlob()` wraps that JPG in a one-page PDF by hand, so the PDF's text can't be selected.
+
+## Known weak points, most useful first
+
+1. **Tone is a word count on the English**, so it hides some good verses and passes some odd ones. Only the siddur's list was corrected by reading. Next: read the top verses for each common letter pair and fix `tone` and `score` by judgement. Examples to fix: Daniel 8:4 leads for Rachel, Genesis 27:9 for Leib, Job 7:7 for Zev.
+2. **Mizrachi names are thin.** Masoud, Masouda, Jamila, Farcha and Aisha rest on an informal forum. *Shem Chadash* (R. Masoud Chai Ben Shimon, Cairo) would be a better source. Iraqi, Persian and Yemenite names are mostly missing.
+3. About 22 meanings have no source link and about 33 names have no meaning.
+4. The history section relies on modern articles, not on the original books. *Sefer Ben Zion* (Amsterdam, 1690) hasn't been checked directly.
+5. "Name in the verse" ignores vowels, so Asher also matches the word "asher".
+6. Not installable yet: no manifest or service worker, so the website needs a connection the first time and may need one later.
+
+Ideas not started: links that open on a given name or verse (use the URL hash), and more card designs.

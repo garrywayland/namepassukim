@@ -4,6 +4,8 @@ Finds Tanach verses for a Hebrew name, for the custom of saying one at the end o
 
 **Live page:** https://garrywayland.github.io/namepassukim/
 
+You can download the name and verses as a JPG or PDF.
+
 Everything is in `index.html`: the page, all of Tanach, the English and the fonts. It works offline. Only the "Look it up on Sefaria" button needs a connection; it uses Sefaria's public API and no key.
 
 ## Credits
@@ -14,3 +16,5 @@ Everything is in `index.html`: the page, all of Tanach, the English and the font
 - Fonts: Assistant and Noto Serif Hebrew, SIL Open Font License 1.1.
 - Name meanings are linked on the page to their sources, mainly Chabad.org, Aish and Behind the Name.
 - Yiddish and Mizrachi spellings were checked against the name lists in the *Beit Shmuel* (on Sefaria) where the name appears there. This is not guidance for writing a get or ketubah.
+
+To change anything, start with `CLAUDE.md`. `index.html` is built from `src/` and `data/`.
