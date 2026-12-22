@@ -217,7 +217,7 @@ function compute(){
   if(L.length>1){const h=[];W.forEach((w,k)=>{if(w.length>=L.length&&re.test(w))h.push(k)});if(h.length)R.inside.set(i,h)}
   if(wr){const h=[];W.forEach((w,k)=>{if(wr.test(w))h.push(k)});if(h.length)R.hint.set(i,h)}else if(er&&E[i]&&er.test(E[i]))R.hint.set(i,[]);
   if(L.length>2){for(const[t,str]of[['r',v.r],['f',v.f]]){const p=str.indexOf(n);if(p>=0&&!R.hidden.has(i))R.hidden.set(i,[t,p])}
-   if(L.length>3&&!R.hidden.has(i)){const p=s.indexOf(n);if(p>=0){let o=0,k=0;while(o+W[k].length<=p)o+=W[k++].length;if(o+W[k].length<p+n.length)R.hidden.set(i,['x',p])}}}
+   if(L.length>3&&!R.hidden.has(i))for(let p=s.indexOf(n);p>=0;p=s.indexOf(n,p+1)){let o=0,k=0;while(o+W[k].length<=p)o+=W[k++].length;if(o+W[k].length<p+n.length){R.hidden.set(i,['x',p]);break}}}
  });
 }
 const inPart=b=>{const p=$('part').value;return !p||(p==='t'?b<5:p==='n'?b>4&&b<26:p==='k'?b>25:b==p)};

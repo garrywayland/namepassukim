@@ -88,6 +88,11 @@ with sync_playwright() as p:
     # the other names are shortened too, and ordinary words that look like them are not
     name('Gavriel'); big = lambda: g.evaluate("document.querySelector('#big').textContent.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '')")
     assert 'אלקי' in big() and 'אלהי' not in big(), big(); g.check('#shem'); assert 'אלהי' in big(); g.uncheck('#shem')
+    # a name hidden across a word break is found even when it is also a whole word earlier in the verse
+    name('Miriam'); g.click('[data-w="hidden"]'); g.wait_for_timeout(300)
+    for more in ('#all', '#hall'):
+        while g.is_visible(more): g.click(more)
+    assert g.locator('#find [data-i="4691"]').count() == 1
     # the list comes before the Previous and Next buttons
     assert g.evaluate("!!(document.querySelector('#list').compareDocumentPosition(document.querySelector('#next')) & 4)")
     name('Talia Bina Moshe')
