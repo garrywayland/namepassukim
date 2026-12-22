@@ -32,6 +32,8 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 ## How it works
 
+- The page goes in steps: type the full name, choose a verse for each name, review. `steps()` draws the step boxes, `show('pick'|'review')` switches between them, `goName()` opens one name. `picks` holds the chosen verses and `suggest()` gives the verse for a name nobody has chosen for yet, the same one its own step shows first.
+- `vfn-last` also keeps the choices in `p`, `[[one name, [verse refs]], ...]`; older saves have no `p`.
 - `compute()` fills `R`, one map per way of matching: `ends`, `inside`, `hint`, `hidden`, `letters`. Final letters are normalised by `norm()`.
 - `heb()` highlights the letters, `stage()` shows one verse, `draw()` draws the list.
 - `known()` picks the name entry. Spellings can belong to two names (Rachel and Rochel), so the English box decides.

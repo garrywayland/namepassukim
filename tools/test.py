@@ -12,50 +12,69 @@ with sync_playwright() as p:
         o = [{'ref': 'Malbim on Proverbs 31:18:1'}] if '/links/' in r.request.url else {'versions': [{'versionTitle': 'Test', 'actualLanguage': 'en', 'languageFamilyName': 'english', 'text': 'stub'}]}
         r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, content_type='application/json', body=json.dumps(o))
     g.route('https://www.sefaria.org/**', sefaria)
-    g.goto(P); g.wait_for_selector('#ways button', timeout=60000)
     ref = lambda: g.inner_text('#ref')
-    def name(n): g.fill('#en', n); g.wait_for_timeout(300)
-    assert ref() == 'Proverbs 31:18' and not reqs, (ref(), reqs)
-    assert 'Psalms 140:6' in g.inner_text('#sid')
-    assert g.inner_text('#eng').startswith('She perceives that') and 'Koren Jerusalem Bible' in g.content()
-    # the siddur's verse comes first with a badge, but a harsh one isn't chosen for you
     top = lambda: g.inner_text('#list li:first-child strong')
+    def name(n): g.fill('#en', n); g.wait_for_timeout(300)
+    def step(k): g.click(f'#sl li:nth-child({k}) button'); g.wait_for_timeout(100)
+    def review(): g.click('#sl [data-r]'); g.wait_for_timeout(600)
+    def reload(): g.reload(); g.wait_for_selector('#ways button', state='attached')
+    rows = lambda: [x.inner_text().split('\n')[0] for x in g.query_selector_all('#pickv label') if x.query_selector('input').is_checked()]
+    # a first visit shows only the name box
+    g.goto(P); g.wait_for_function("document.querySelector('#known option')", timeout=60000)
+    assert not g.is_visible('#stage') and not g.is_visible('#steps') and g.is_visible('#en')
+    name('Talia'); assert ref() == 'Proverbs 31:18' and not reqs, (ref(), reqs)
+    assert 'Psalms 140:6' in g.inner_text('#sid')
+    assert g.inner_text('#eng').startswith('She perceives that') and 'Koren Jerusalem Bible' in g.content() and 'perceiveth' not in g.content()
+    # the siddur's verse comes first with a badge, but a harsh one isn't chosen for you
     assert top().startswith('Psalms 140:6') and 'Siddur' in top(), top()
     name('Chaim'); assert ref().startswith('Psalms 34:8') and 'Siddur' in ref() and top().startswith('Psalms 34:8'), ref()
     # Rachel weeping for her children is a sad verse, but it is the one people know for the name
-    name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15' and top() == ref(), ref(); g.click('[data-w=ends]')
-    name('Talia'); assert ref() == 'Proverbs 31:18'
-    g.click('[data-w=hint]'); assert ref() == 'Deuteronomy 32:2', ref()
+    name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15' and top() == ref(), ref()
+    # a new name starts again at first and last letter
+    name('Talia'); assert ref() == 'Proverbs 31:18' and g.get_attribute('#ways .on', 'data-w') == 'ends'
+    g.fill('#word', '!!'); g.wait_for_timeout(500); assert g.inner_text('#ways .on b') == '0'
+    g.fill('#word', ''); g.wait_for_timeout(500); g.click('[data-w=hint]'); assert ref() == 'Deuteronomy 32:2', ref()
     g.click('[data-w=ends]'); g.click('#more'); g.wait_for_selector('#coms button'); assert 'stub' in g.inner_text('#tt')
     name('Golda'); assert g.input_value('#he') == 'גאלדא'; g.click('[data-a="גולדה"]'); assert g.input_value('#he') == 'גולדה'
-    name('Mazal Tov'); assert g.input_value('#he') == 'מזל טוב' and not g.inner_text('#chips')
-    name('Chaim Leib'); assert len(g.query_selector_all('#chips button')) == 2
-    g.click('#card'); g.wait_for_timeout(600); assert len(g.query_selector_all('#pickv input')) == 2
+    name('Mazal Tov'); assert g.input_value('#he') == 'מזל טוב' and len(g.query_selector_all('#sl li')) == 2
+    name('Talia Xyzzy'); assert 'Xyzzy' in g.inner_text('#msg') and 'Talia' not in g.inner_text('#msg')
+    # choose a verse for each name in turn, then review
+    name('Talia Bina Moshe'); assert len(g.query_selector_all('#sl li')) == 4 and 'Verse 1 of 3' in g.inner_text('#sh')
+    g.click('#next'); first = ref().split('Siddur')[0].strip(); assert '✓' not in g.inner_text('#sl')  # looking is not choosing
+    g.click('#use'); assert 'Verse 2 of 3' in g.inner_text('#sh'); g.click('#next'); second = ref().split('Siddur')[0].strip()
+    g.click('#use'); assert 'Verse 3 of 3' in g.inner_text('#sh') and g.inner_text('#use').endswith('review')
+    step(1); assert ref().startswith(first), ref()
+    reload(); assert first in g.inner_text('#sl') and second in g.inner_text('#sl')  # choices survive a reload
+    review(); assert g.is_visible('#cv') and not g.is_visible('#stage') and 'Suggested' in g.inner_text('#pickv')
+    g.click('#pickv .pv:nth-child(3) button'); assert 'Verse 3 of 3' in g.inner_text('#sh'); g.click('#use'); g.wait_for_timeout(600)
+    assert g.is_visible('#review') and 'Suggested' not in g.inner_text('#pickv')
     shot = lambda: g.evaluate("document.getElementById('cv').toDataURL()")
     assert max(g.evaluate("[...document.getElementById('cv').getContext('2d').getImageData(20, 700, 1, 1).data]")[:3]) < 250  # stone, not white
     a = shot(); g.uncheck('#chow'); assert shot() != a; g.check('#chow'); assert shot() == a
     for k, sig in (('jpg', b'\xff\xd8'), ('pdf', b'%PDF')):
         with g.expect_download() as d: g.click('#' + k)
         f = pathlib.Path(tempfile.mkdtemp()) / d.value.suggested_filename; d.value.save_as(f)
-        assert f.read_bytes().startswith(sig) and f.stat().st_size > 50000, f
-    g.click('#save'); g.reload(); g.wait_for_selector('#ways button'); assert 'Chaim' in g.inner_text('#slist')
-    # a full name keeps a verse for each part and comes back after a reload
-    name('Talia Bina Moshe'); assert len(g.query_selector_all('#chips button')) == 3
-    g.click('#next'); first = ref(); g.click('#chips button:nth-child(2)'); g.click('#next'); second = ref()
-    g.click('#chips button:nth-child(1)'); assert ref() == first, ref()
-    g.click('#savefull'); g.reload(); g.wait_for_selector('#ways button'); name('Golda')
-    want = g.inner_text('#nlist p').split('\n'); assert len(want) == 3 and first in want[0] and second in want[1], want
-    g.click('#nlist [data-o]'); g.wait_for_timeout(600)
-    on = [x.inner_text() for x in g.query_selector_all('#pickv label') if x.query_selector('input').is_checked()]
-    assert on == want, (on, want); assert g.input_value('#en') == 'Talia Bina Moshe' and len(g.input_value('#cname').split()) == 3
-    with g.expect_download() as d: g.click('#pdf')
-    assert 'Talia-Bina-Moshe' in d.value.suggested_filename
-    # edits made in the download panel are saved too
-    g.query_selector_all('#pickv input')[1].uncheck(); g.fill('#cname', 'טליה בת משה'); g.click('#savename')
+        assert 'Talia-Bina-Moshe' in f.name and f.read_bytes().startswith(sig) and f.stat().st_size > 50000, f
+    g.click('#admire'); g.wait_for_selector('#full img'); assert g.is_visible('#full'); g.click('#full button'); assert not g.is_visible('#full')
+    # Hashem's name stays as chosen after going back for another verse
+    g.check('#cshem'); step(1); review(); assert g.is_checked('#cshem'); g.uncheck('#cshem')
+    # saved, reopened after a reload, edited and removed
+    want = rows(); assert len(want) == 3 and first in want[0] and second in want[1], want
+    g.click('#savename'); assert 'Saved' in g.inner_text('#cmsg'); name('Golda'); reload(); g.click('#nlist [data-o]'); g.wait_for_timeout(600)
+    assert rows() == want, (rows(), want); assert g.input_value('#en') == 'Talia Bina Moshe'
+    g.query_selector_all('#pickv input')[1].uncheck(); g.fill('#cname', 'טליה בת משה'); assert 'בינה' in g.inner_text('#cmsg'); g.click('#savename')
     assert len(g.query_selector_all('#nlist li')) == 1 and len(g.inner_text('#nlist p').split('\n')) == 2
-    g.reload(); g.wait_for_selector('#ways button'); g.click('#nlist [data-o]'); g.wait_for_timeout(600)
-    assert g.input_value('#cname') == 'טליה בת משה' and len(g.query_selector_all('#pickv input:checked')) == 2
+    reload(); g.click('#nlist [data-o]'); g.wait_for_timeout(600)
+    assert g.input_value('#cname') == 'טליה בת משה' and len(rows()) == 2
     g.click('#nlist [data-x]'); assert not g.query_selector_all('#nlist li')
+    # a name with no first and last letter verse still gets one in a full name, the same as on its own
+    name('Amos'); own = ref().split('Siddur')[0].strip(); name('Talia Amos'); review(); assert len(rows()) == 2 and own in rows()[1], (own, rows())
+    name('Judah'); own = ref().split('Siddur')[0].strip(); name('Talia Judah'); review(); assert own in rows()[1], (own, rows())
+    step(1); g.click('#save'); reload(); assert 'Talia' in g.inner_text('#slist')
+    # says so when the browser can't save
+    g.evaluate("void (Storage.prototype.setItem = () => { throw new Error('full') })"); review(); g.click('#savename'); assert 'Couldn’t save' in g.inner_text('#cmsg')
+    assert g.evaluate('document.documentElement.scrollWidth') <= 1000
     g.set_viewport_size({'width': 360, 'height': 800}); assert g.evaluate('document.documentElement.scrollWidth') <= 360
+    step(1); assert g.evaluate('document.documentElement.scrollWidth') <= 360
     assert not errs, errs
     b.close(); print('all passed')
