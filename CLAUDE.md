@@ -8,7 +8,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 - `index.html` in the root is **generated**. Edit `src/index.html` or `data/`, then build. Commit both.
 - One self-contained file: no framework, no CDN, no server, no API key. It must open from disk and work offline. Only the Sefaria button uses the network, and only when pressed.
 - `verses.json`, `english.json`, `siddur.json`, `lemmas.json` and `names.json` refer to verses by **row number**. Never add, remove or reorder rows in `verses.json`.
-- Keep the localStorage keys `vfn-saved` and `vfn-last` and their shapes, or migrate them. People have saved verses.
+- Keep the localStorage keys `vfn-saved`, `vfn-names` and `vfn-last` and their shapes, or migrate them. People have saved verses.
 - Escape all text put into HTML with `esc()`. Text from Sefaria goes through `plain()` and `textContent`.
 - Don't invent name meanings or spellings. Each meaning needs a source link in `s`; leave `m` out if none is found.
 - British spelling in the interface. Write G-d and Hashem in English text.

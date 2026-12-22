@@ -28,6 +28,23 @@ with sync_playwright() as p:
         f = pathlib.Path(tempfile.mkdtemp()) / d.value.suggested_filename; d.value.save_as(f)
         assert f.read_bytes().startswith(sig) and f.stat().st_size > 50000, f
     g.click('#save'); g.reload(); g.wait_for_selector('#ways button'); assert 'Chaim' in g.inner_text('#slist')
+    # a full name keeps a verse for each part and comes back after a reload
+    name('Talia Bina Moshe'); assert len(g.query_selector_all('#chips button')) == 3
+    g.click('#next'); first = ref(); g.click('#chips button:nth-child(2)'); g.click('#next'); second = ref()
+    g.click('#chips button:nth-child(1)'); assert ref() == first, ref()
+    g.click('#savefull'); g.reload(); g.wait_for_selector('#ways button'); name('Golda')
+    want = g.inner_text('#nlist p').split('\n'); assert len(want) == 3 and first in want[0] and second in want[1], want
+    g.click('#nlist [data-o]'); g.wait_for_timeout(600)
+    on = [x.inner_text() for x in g.query_selector_all('#pickv label') if x.query_selector('input').is_checked()]
+    assert on == want, (on, want); assert g.input_value('#en') == 'Talia Bina Moshe' and len(g.input_value('#cname').split()) == 3
+    with g.expect_download() as d: g.click('#pdf')
+    assert 'Talia-Bina-Moshe' in d.value.suggested_filename
+    # edits made in the download panel are saved too
+    g.query_selector_all('#pickv input')[1].uncheck(); g.fill('#cname', 'טליה בת משה'); g.click('#savename')
+    assert len(g.query_selector_all('#nlist li')) == 1 and len(g.inner_text('#nlist p').split('\n')) == 2
+    g.reload(); g.wait_for_selector('#ways button'); g.click('#nlist [data-o]'); g.wait_for_timeout(600)
+    assert g.input_value('#cname') == 'טליה בת משה' and len(g.query_selector_all('#pickv input:checked')) == 2
+    g.click('#nlist [data-x]'); assert not g.query_selector_all('#nlist li')
     g.set_viewport_size({'width': 360, 'height': 800}); assert g.evaluate('document.documentElement.scrollWidth') <= 360
     assert not errs, errs
     b.close(); print('all passed')
