@@ -17,6 +17,7 @@ with sync_playwright() as p:
     def name(n): g.fill('#en', n); g.wait_for_timeout(300)
     assert ref() == 'Proverbs 31:18' and not reqs, (ref(), reqs)
     assert 'Psalms 140:6' in g.inner_text('#sid')
+    assert g.inner_text('#eng').startswith('She perceives that') and 'Koren Jerusalem Bible' in g.content()
     # the siddur's verse comes first with a badge, but a harsh one isn't chosen for you
     top = lambda: g.inner_text('#list li:first-child strong')
     assert top().startswith('Psalms 140:6') and 'Siddur' in top(), top()
