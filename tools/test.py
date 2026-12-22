@@ -17,12 +17,22 @@ with sync_playwright() as p:
     def name(n): g.fill('#en', n); g.wait_for_timeout(300)
     assert ref() == 'Proverbs 31:18' and not reqs, (ref(), reqs)
     assert 'Psalms 140:6' in g.inner_text('#sid')
+    # the siddur's verse comes first with a badge, but a harsh one isn't chosen for you
+    top = lambda: g.inner_text('#list li:first-child strong')
+    assert top().startswith('Psalms 140:6') and 'Siddur' in top(), top()
+    name('Chaim'); assert ref().startswith('Psalms 34:8') and 'Siddur' in ref() and top().startswith('Psalms 34:8'), ref()
+    # Rachel weeping for her children is a sad verse, but it is the one people know for the name
+    name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15' and top() == ref(), ref(); g.click('[data-w=ends]')
+    name('Talia'); assert ref() == 'Proverbs 31:18'
     g.click('[data-w=hint]'); assert ref() == 'Deuteronomy 32:2', ref()
     g.click('[data-w=ends]'); g.click('#more'); g.wait_for_selector('#coms button'); assert 'stub' in g.inner_text('#tt')
     name('Golda'); assert g.input_value('#he') == 'גאלדא'; g.click('[data-a="גולדה"]'); assert g.input_value('#he') == 'גולדה'
     name('Mazal Tov'); assert g.input_value('#he') == 'מזל טוב' and not g.inner_text('#chips')
     name('Chaim Leib'); assert len(g.query_selector_all('#chips button')) == 2
     g.click('#card'); g.wait_for_timeout(600); assert len(g.query_selector_all('#pickv input')) == 2
+    shot = lambda: g.evaluate("document.getElementById('cv').toDataURL()")
+    assert max(g.evaluate("[...document.getElementById('cv').getContext('2d').getImageData(20, 700, 1, 1).data]")[:3]) < 250  # stone, not white
+    a = shot(); g.uncheck('#chow'); assert shot() != a; g.check('#chow'); assert shot() == a
     for k, sig in (('jpg', b'\xff\xd8'), ('pdf', b'%PDF')):
         with g.expect_download() as d: g.click('#' + k)
         f = pathlib.Path(tempfile.mkdtemp()) / d.value.suggested_filename; d.value.save_as(f)

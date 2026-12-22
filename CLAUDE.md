@@ -21,12 +21,13 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 ## Files
 
-- `src/index.html`: all markup, CSS and script. `/*FONTS*/` and `TANACH_DATA` are filled in by the build.
+- `src/index.html`: all markup, CSS and script. `/*FONTS*/`, `TANACH_DATA` and `STONE_JPG` are filled in by the build.
 - `data/verses.json`: 23,204 rows of `[book, chapter, verse, Hebrew, tone, score]`. Book is an index into the list `B` in the script. Tone: 0 harsh, 1 plain, 2 warm. Qere reading, no cantillation, Sefaria's verse numbering (Joshua 21:36-37 omitted, as Sefaria has no text there).
 - `data/english.json`: JPS 1917, same row order.
 - `data/siddur.json`: rows of the 106 verses in a modern siddur's list (pp. 718-720). Its footnote prints Psalms 77:7 for the resh-tav verse; the verse quoted is 77:17, which is what we use.
 - `data/names-source.json`: **edit names here.** `en` spellings (comma and space between), `he`, `alt` spellings, `m` meaning, `w` related Hebrew words shown to users, `strongs` numbers that find hint verses, `pin` verses to put first, `s` `[site, url]` sources, `bs` `[spelling, url]` in the Beit Shmuel.
 - `data/names.json`: generated from it.
+- `img/stone.jpg`: the stone background of the download page, faded panel included. `paint()` draws the frame at the same place.
 - `data/lemmas.json`: Strong's number to rows and word forms, from the Open Scriptures Hebrew Bible. The commonest words are left out.
 
 ## How it works
@@ -39,7 +40,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 ## Known weak points, most useful first
 
-1. **Tone is a word count on the English**, so it hides some good verses and passes some odd ones. Only the siddur's list was corrected by reading. Next: read the top verses for each common letter pair and fix `tone` and `score` by judgement. Examples to fix: Daniel 8:4 leads for Rachel, Genesis 27:9 for Leib, Job 7:7 for Zev.
+1. **Tone is a word count on the English**, so it hides some good verses and passes some odd ones. The siddur's list and the ten top verses for each letter pair in `names-source.json` were corrected by reading; the owner is still reviewing the harsh ones. Next: the verses below the top ten, and the other ways of matching. `KNOWN` in `src/index.html` puts a well-known verse first for one name only.
 2. **Mizrachi names are thin.** Masoud, Masouda, Jamila, Farcha and Aisha rest on an informal forum. *Shem Chadash* (R. Masoud Chai Ben Shimon, Cairo) would be a better source. Iraqi, Persian and Yemenite names are mostly missing.
 3. About 22 meanings have no source link and about 33 names have no meaning.
 4. The history section relies on modern articles, not on the original books. *Sefer Ben Zion* (Amsterdam, 1690) hasn't been checked directly.
