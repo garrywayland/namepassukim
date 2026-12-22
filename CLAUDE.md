@@ -34,6 +34,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 - The page goes in steps: type the full name, choose a verse for each name, review. `steps()` draws the step boxes, `show('pick'|'review')` switches between them, `goName()` opens one name. `picks` holds the chosen verses and `suggest()` gives the verse for a name nobody has chosen for yet, the same one its own step shows first.
 - `vfn-last` also keeps the choices in `p`, `[[one name, [verse refs]], ...]`; older saves have no `p`.
+- The list has two sections, neutral or positive and then harsh (tone 0), each in Tanach order and not ranked. `score` only decides which verse is shown first and suggested.
 - `compute()` fills `R`, one map per way of matching: `ends`, `inside`, `hint`, `hidden`, `letters`. Final letters are normalised by `norm()`.
 - `heb()` highlights the letters, `stage()` shows one verse, `draw()` draws the list.
 - `known()` picks the name entry. Spellings can belong to two names (Rachel and Rochel), so the English box decides.
@@ -42,7 +43,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 ## Known weak points, most useful first
 
-1. **Tone is a word count on the old English (JPS 1917)**, so it hides some good verses and passes some odd ones. The siddur's list and the ten top verses for each letter pair in `names-source.json` were corrected by reading; the owner is still reviewing the harsh ones. Next: the verses below the top ten, and the other ways of matching. `KNOWN` in `src/index.html` puts a well-known verse first for one name only.
+1. **Tone is a word count on the old English (JPS 1917)**, so it puts some good verses in the harsh section and passes some odd ones. The page calls this an AI interpretation, at the owner's request. The siddur's list and the ten top verses for each letter pair in `names-source.json` were corrected by reading; the owner is still reviewing the harsh ones. Next: the verses below the top ten, and the other ways of matching. `KNOWN` in `src/index.html` puts a well-known verse first for one name only.
 2. **Mizrachi names are thin.** Masoud, Masouda, Jamila, Farcha and Aisha rest on an informal forum. *Shem Chadash* (R. Masoud Chai Ben Shimon, Cairo) would be a better source. Iraqi, Persian and Yemenite names are mostly missing.
 3. About 22 meanings have no source link and about 33 names have no meaning.
 4. The history section relies on modern articles, not on the original books. *Sefer Ben Zion* (Amsterdam, 1690) hasn't been checked directly.

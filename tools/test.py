@@ -13,7 +13,6 @@ with sync_playwright() as p:
         r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, content_type='application/json', body=json.dumps(o))
     g.route('https://www.sefaria.org/**', sefaria)
     ref = lambda: g.inner_text('#ref')
-    top = lambda: g.inner_text('#list li:first-child strong')
     def name(n): g.fill('#en', n); g.wait_for_timeout(300)
     def step(k): g.click(f'#sl li:nth-child({k}) button'); g.wait_for_timeout(100)
     def review(): g.click('#sl [data-r]'); g.wait_for_timeout(600)
@@ -25,11 +24,13 @@ with sync_playwright() as p:
     name('Talia'); assert ref() == 'Proverbs 31:18' and not reqs, (ref(), reqs)
     assert 'Psalms 140:6' in g.inner_text('#sid')
     assert g.inner_text('#eng').startswith('She perceives that') and 'Koren Jerusalem Bible' in g.content() and 'perceiveth' not in g.content()
-    # the siddur's verse comes first with a badge, but a harsh one isn't chosen for you
-    assert top().startswith('Psalms 140:6') and 'Siddur' in top(), top()
-    name('Chaim'); assert ref().startswith('Psalms 34:8') and 'Siddur' in ref() and top().startswith('Psalms 34:8'), ref()
+    # two sections in Tanach order, harsh ones underneath; the siddur's verse is suggested unless it is harsh
+    order = lambda l: g.evaluate("l => [...document.querySelectorAll(l + ' button')].map(b => +b.dataset.i)", l)
+    for l in ('#list', '#hlist'): assert len(order(l)) > 1 and order(l) == sorted(order(l)), l
+    assert 'Psalms 140:6' in g.inner_text('#hlist') and 'Psalms 140:6' not in g.inner_text('#list') and 'AI interpretation' in g.inner_text('#hs')
+    name('Chaim'); assert ref().startswith('Psalms 34:8') and 'Siddur' in ref(), ref()
     # Rachel weeping for her children is a sad verse, but it is the one people know for the name
-    name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15' and top() == ref(), ref()
+    name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15', ref()
     # a new name starts again at first and last letter
     name('Talia'); assert ref() == 'Proverbs 31:18' and g.get_attribute('#ways .on', 'data-w') == 'ends'
     g.fill('#word', '!!'); g.wait_for_timeout(500); assert g.inner_text('#ways .on b') == '0'

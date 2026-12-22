@@ -109,13 +109,14 @@ header :focus-visible{outline-color:#fff}
 #tip{color:var(--soft);max-width:75ch;margin-bottom:14px}
 .filters{margin-bottom:8px}.filters label.c{display:flex;gap:8px;align-items:center;min-height:44px;margin-inline-end:10px}.filters input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--field)}
 #word{width:min(100%,300px)}
-#list{list-style:none;margin:0;padding:0}
-#list li{border-top:1px solid var(--line)}
-#list button{width:100%;border:0;border-radius:0;background:none;text-align:start;font-weight:400;padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;align-items:start}
-#list button:hover,#list button.cur{background:var(--wash)}
+.gh{font-size:20px;margin:22px 0 10px}.gn{color:var(--soft);max-width:75ch;margin-bottom:12px}#hs{margin-top:34px;padding-top:6px;border-top:4px solid var(--line)}
+#list,#hlist{list-style:none;margin:0;padding:0}
+#list li,#hlist li{border-top:1px solid var(--line)}
+#list button,#hlist button{width:100%;border:0;border-radius:0;background:none;text-align:start;font-weight:400;padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;align-items:start}
+#list button:hover,#list button.cur,#hlist button:hover,#hlist button.cur{background:var(--wash)}
 .vh{font-size:23px;line-height:1.65;text-align:start}.ve{font-size:16px;line-height:1.45}.ve strong{display:block}.ve i{font-style:normal;color:var(--soft)}
-@media(max-width:640px){#list button{grid-template-columns:minmax(0,1fr)}.names{grid-template-columns:minmax(0,1fr)}}
-#all{margin-top:14px}
+@media(max-width:640px){#list button,#hlist button{grid-template-columns:minmax(0,1fr)}.names{grid-template-columns:minmax(0,1fr)}}
+#all,#hall{margin-top:14px}
 </style>
 <section id="find" class="band"><div class="in">
 <h2 id="fh">More verses</h2>
@@ -124,12 +125,15 @@ header :focus-visible{outline-color:#fff}
 <div class="row filters">
 <input id="word" placeholder="Add a hint word, e.g. dew or טל" aria-label="Your own hint word, Hebrew or English" autocomplete="off">
 <select id="part" aria-label="Part of Tanach"><option value="">All of Tanach</option><option value="26">Tehillim only</option><option value="t">Torah</option><option value="n">Nevi’im</option><option value="k">Ketuvim</option></select>
-<select id="sort" aria-label="Order"><option value="best">Warmest first</option><option value="short">Shortest first</option><option value="tan">Tanach order</option></select>
-<label class="c"><input type="checkbox" id="kind" checked>Hide harsh verses</label>
+<select id="sort" aria-label="Order"><option value="tan">Tanach order</option><option value="short">Shortest first</option></select>
 <label class="c"><input type="checkbox" id="shem">Write Hashem’s name as ה׳</label>
 </div>
+<h3 id="gh" class="gh"></h3>
 <ul id="list"><li id="load" style="padding:16px 0">Loading Tanach…</li></ul>
 <button id="all" hidden>Show more</button>
+<div id="hs" hidden><h3 id="hh" class="gh"></h3><p class="gn">These may be read as speaking about negative matters. This is an AI interpretation for now, so read the verse in context and decide for yourself.</p>
+<ul id="hlist"></ul>
+<button id="hall" hidden>Show more</button></div>
 </div></section>
 
 <style>
@@ -145,7 +149,7 @@ header :focus-visible{outline-color:#fff}
 <p>The earliest known list of names with verses is in <em>Sefer Ben Zion</em> by R. Yosef ben Elimelech (Amsterdam, 1690). R. Yechiel Michel Epstein copied it into the end of his <em>Kitzur Shelah</em> (Fürth, usually dated 1683 or 1693), naming Ben Zion as his source, and added and dropped some verses.</p>
 <p>That is why siddurim credit the Shelah, though the Kitzur is a separate work. Later editions often left the passage out, which may be why the Lubavitcher Rebbe wrote that he couldn’t find it there. Siddurim that print a list include Baer’s <em>Avodat Yisrael</em> (Rödelheim, 1868, pp. 106–107), <em>Otzar HaTefillot</em> (Vilna, 1928, pp. 380–382) and ArtScroll (1984, pp. 924–926).</p></div>
 <div><p>Spelling decides the last letter. The Shulchan Aruch (<a href="https://www.sefaria.org/Shulchan_Arukh%2C_Even_HaEzer.129.34">Even HaEzer 129:34</a>) writes Hebrew women’s names with a final ה and other women’s names with א, and the Rema follows local pronunciation. Where it lists the name, this page shows the <em>Beit Shmuel</em>’s spelling. Use the spelling your family uses. This isn’t guidance for a get or ketubah.</p><p>It is said before the closing <span lang="he">יהיו לרצון</span>. Those with more than one name commonly say a verse for each. A verse that contains the name itself is also accepted, and some prefer it. This page searches all of Tanach afresh, and marks the 106 verses in one modern siddur’s list (pp. 718–720), which credits the Kitzur Shelah. Verses that hint at a name’s meaning are its own addition.</p>
-<p><small>Read more: <a href="https://www.sefaria.org/Rashi_on_Micah.6.9">Rashi on Micah 6:9</a>, <a href="https://sichos-in-english.com/books/letters-rebbe-3/119.htm">the Rebbe’s letter</a>, <a href="https://jewishpress.com/a-verse-for-your-name-part-ii/">Jewish Press</a>, <a href="https://schechter.edu/why-do-some-jews-recite-a-special-verse-at-the-end-of-the-amidah-responsa-in-a-moment-volume-4-issue-no-5-april-2010/">R. David Golinkin’s responsum</a>, <a href="http://onthemainline.blogspot.com/2012/01/on-source-of-merit-of-reciting-verses.html">On the Main Line</a>, <a href="https://www.chabad.org/library/article_cdo/aid/2451435/jewish/Names-Verses-and-Flaming-Hot-Rods.htm">Chabad.org</a>. Hebrew: Miqra according to the Masorah (CC BY-SA 3.0), qere reading, cantillation removed. English: <a href="https://www.korenpub.com/koren_en_usd/koren/tanakh-bible/the-koren-jerusalem-bible.html">The Koren Jerusalem Bible</a>, © Koren Publishers Jerusalem, from Sefaria (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, so not for sale). We write Hashem and G-d, and spell some names more simply. “Harsh” and “warm” were judged mostly from words in an older translation, so read a verse in context before choosing it.</small></p></div>
+<p><small>Read more: <a href="https://www.sefaria.org/Rashi_on_Micah.6.9">Rashi on Micah 6:9</a>, <a href="https://sichos-in-english.com/books/letters-rebbe-3/119.htm">the Rebbe’s letter</a>, <a href="https://jewishpress.com/a-verse-for-your-name-part-ii/">Jewish Press</a>, <a href="https://schechter.edu/why-do-some-jews-recite-a-special-verse-at-the-end-of-the-amidah-responsa-in-a-moment-volume-4-issue-no-5-april-2010/">R. David Golinkin’s responsum</a>, <a href="http://onthemainline.blogspot.com/2012/01/on-source-of-merit-of-reciting-verses.html">On the Main Line</a>, <a href="https://www.chabad.org/library/article_cdo/aid/2451435/jewish/Names-Verses-and-Flaming-Hot-Rods.htm">Chabad.org</a>. Hebrew: Miqra according to the Masorah (CC BY-SA 3.0), qere reading, cantillation removed. English: <a href="https://www.korenpub.com/koren_en_usd/koren/tanakh-bible/the-koren-jerusalem-bible.html">The Koren Jerusalem Bible</a>, © Koren Publishers Jerusalem, from Sefaria (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, so not for sale). We write Hashem and G-d, and spell some names more simply. Which verses may be read as harsh is an AI interpretation for now: mostly an automatic check for words in an older translation, with some verses read one by one. Read a verse in context before choosing it.</small></p></div>
 </div></section>
 
 <script type="text/plain" id="tanach">TANACH_DATA</script>
@@ -154,7 +158,7 @@ header :focus-visible{outline-color:#fff}
 const $=i=>document.getElementById(i),B='Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,I Samuel,II Samuel,I Kings,II Kings,Isaiah,Jeremiah,Ezekiel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Psalms,Proverbs,Job,Song of Songs,Ruth,Lamentations,Ecclesiastes,Esther,Daniel,Ezra,Nehemiah,I Chronicles,II Chronicles'.split(',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'},norm=s=>s.replace(/[^א-ת]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]);
 const SID=new Set,badge=i=>SID.has(i)?'<span class="sid">Siddur</span>':'',PRE='[ומהבכלש]{0,3}';
-let V=[],E=[],NM=[],name='',label='',view='pick',last='',way='ends',R={},shown=[],cur=-1,lim=30,ready=false,saved=[],pick=null;
+let V=[],E=[],NM=[],name='',label='',view='pick',last='',way='ends',R={},shown=[],cur=-1,lim=30,hlim=30,ready=false,saved=[],pick=null;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},NOSAVE='Couldn’t save. This browser is blocking storage, or it’s full.';
 saved=get('vfn-saved',[]);
 // full names to download: {e: English, h: Hebrew, c: name on the page, v: [[one name, verse ref], ...]}
@@ -199,15 +203,15 @@ const inPart=b=>{const p=$('part').value;return !p||(p==='t'?b<5:p==='n'?b>4&&b<
 // the verse everyone knows for a name, by row number: Rachel weeping for her children, Jeremiah 31:15
 const KNOWN={'רחל':12212};
 const score=i=>V[i][5]+(KNOWN[norm(name)]===i?40:0)+(way!=='ends'&&R.ends.has(i)?8:0)+(way!=='hint'&&R.hint.has(i)?6:0)+(way!=='inside'&&way!=='letters'&&R.inside.has(i)?3:0)-(V[i].w.length>24?3:0);
-const kept=k=>[...R[k].keys()].filter(i=>inPart(V[i][0])&&(!$('kind').checked||V[i][4]>0||(k==='ends'&&SID.has(i))));
+const kept=k=>[...R[k].keys()].filter(i=>inPart(V[i][0]));
 
-// the order of the list, for the name and way now in use
-const order=a=>{const s=$('sort').value,pin=way==='hint'&&!$('word').value.trim()?info()?.v:null,pp=pin?new Map(pin.map((x,k)=>[x,k])):null;
- return a.sort(s==='short'?(a,b)=>V[a].w.length-V[b].w.length:s==='tan'?(a,b)=>a-b:pp?(a,b)=>pp.get(a)-pp.get(b):(a,b)=>(way==='ends'?SID.has(b)-SID.has(a):0)||score(b)-score(a)||a-b)};
-const firstOf=a=>($('kind').checked?a.find(i=>V[i][4]>0):null)??a[0];
-const wayFor=()=>WAYS.map(w=>w[0]).find(k=>kept(k).some(i=>!$('kind').checked||V[i][4]>0));
+// best first, to pick the verse shown at the start; the list itself isn't ranked
+const order=a=>{const pin=way==='hint'&&!$('word').value.trim()?info()?.v:null,pp=pin?new Map(pin.map((x,k)=>[x,k])):null;
+ return a.sort(pp?(a,b)=>pp.get(a)-pp.get(b):(a,b)=>(way==='ends'?SID.has(b)-SID.has(a):0)||score(b)-score(a)||a-b)};
+const firstOf=a=>{const o=order([...a]);return o.find(i=>V[i][4]>0)??o[0]};
+const wayFor=()=>WAYS.map(w=>w[0]).find(k=>kept(k).some(i=>V[i][4]>0));
 // the verse that the page would show first for a name; -1 if there is none
-function suggest(h){const was=[name,R,way];name=h;compute();const w=wayFor();let i=-1;if(w){way=w;i=firstOf(order(kept(w)))}[name,R,way]=was;return i}
+function suggest(h){const was=[name,R,way];name=h;compute();const w=wayFor();let i=-1;if(w){way=w;i=firstOf(kept(w))}[name,R,way]=was;return i}
 function heb(i,k){ // highlighted Hebrew for verse i under way k
  const mark=R[k]?.get(i),toks=V[i][3].split(/([ ־]+)/);let wi=-1,pos=0,out='';const tot=V[i].s.length;
  for(const t of toks){if(!norm(t)){out+=esc(t);continue}
@@ -223,25 +227,26 @@ function heb(i,k){ // highlighted Hebrew for verse i under way k
 const why=(i,k)=>{const o=[];if(R.ends.has(i))o.push(`Opens with ${name[0]} and closes with ${name.at(-1)}.`);if(R.inside.has(i))o.push('Contains the name’s letters as a word.');if(R.hint.has(i)){const n=info(),q=$('word').value.trim();o.push(q?`Hints at “${q}”.`:`Hints at “${n.m}”.`)}
  const h=R.hidden.get(i);if(h)o.push({r:'First letters of consecutive words spell the name.',f:'Last letters of consecutive words spell the name.',x:'The name runs across a word break.'}[h[0]]);if(!o.length&&R.letters.has(i))o.push(`Opens with ${name[0]} and contains every letter of the name.`);return o.join(' ')};
 
-function stage(i){cur=i;useText();const long=V[i].w.length>14;$('big').className=long?'long':'';$('big').innerHTML=heb(i,way);$('eng').textContent=E[i]||'';$('ref').innerHTML=ref(i)+(V[i][4]===0?' (harsh in tone)':'')+badge(i);$('why').textContent=why(i,way);
+function stage(i){cur=i;useText();const long=V[i].w.length>14;$('big').className=long?'long':'';$('big').innerHTML=heb(i,way);$('eng').textContent=E[i]||'';$('ref').innerHTML=ref(i)+(V[i][4]===0?' (may be read as harsh)':'')+badge(i);$('why').textContent=why(i,way);
  $('save').textContent=saved.some(s=>s.r===ref(i)&&s.h===name)?'Saved':'Save for later';$('live').hidden=true;$('live').innerHTML='';$('more').classList.remove('on');
- document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i))}
+ document.querySelectorAll('#list button,#hlist button').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i))}
 
 function draw(keep){
  if(!ready)return;
  $('fh').textContent='All verses for '+label;
  $('ways').innerHTML=WAYS.map(w=>`<button data-w="${w[0]}" class="${w[0]===way?'on':''}" aria-pressed="${w[0]===way}"><span>${w[1]}</span><b>${kept(w[0]).length.toLocaleString('en-GB')}</b></button>`).join('');
- const total=[...R[way].keys()].filter(i=>inPart(V[i][0])).length;shown=kept(way);
- order(shown);
- const gone=total-shown.length;
- $('tip').textContent=WAYS.find(w=>w[0]===way)[2]()+(gone?` ${gone.toLocaleString('en-GB')} harsh ${gone===1?'verse is':'verses are'} hidden.`:'');
- $('list').innerHTML=shown.slice(0,lim).map(i=>`<li><button data-i="${i}"><span class="vh" lang="he">${heb(i,way)}</span><span class="ve"><strong>${ref(i)}${V[i][4]===0?' (harsh in tone)':''}${badge(i)}</strong>${esc(E[i]||'')}${way!=='ends'&&R.ends.has(i)?' <i>Also fits first and last letter.</i>':''}</span></button></li>`).join('')||`<li style="padding:16px 0">${way==='hint'&&!info()?.m?'Type a hint word above to search for one.':'No verses match'+(gone?' while harsh ones are hidden. Untick “Hide harsh verses” to see '+(gone===1?'it':'them')+'.':'. Try another way of matching.')}</li>`;
+ const all=kept(way).sort($('sort').value==='short'?(a,b)=>V[a].w.length-V[b].w.length||a-b:(a,b)=>a-b),good=all.filter(i=>V[i][4]>0),harsh=all.filter(i=>V[i][4]===0);shown=[...good,...harsh];
+ $('tip').textContent=WAYS.find(w=>w[0]===way)[2]();
+ const li=i=>`<li><button data-i="${i}"><span class="vh" lang="he">${heb(i,way)}</span><span class="ve"><strong>${ref(i)}${badge(i)}</strong>${esc(E[i]||'')}${way!=='ends'&&R.ends.has(i)?' <i>Also fits first and last letter.</i>':''}</span></button></li>`,num=a=>a.length.toLocaleString('en-GB');
+ $('gh').textContent=`Neutral or positive (${num(good)})`;$('hh').textContent=`May be read as harsh (${num(harsh)})`;$('hs').hidden=!harsh.length;
+ $('list').innerHTML=good.slice(0,lim).map(li).join('')||`<li style="padding:16px 0">${way==='hint'&&!info()?.m&&!$('word').value.trim()?'Type a hint word above to search for one.':harsh.length?'None here. See the section below, or try another way of matching.':'No verses match. Try another way of matching.'}</li>`;
+ $('hlist').innerHTML=harsh.slice(0,hlim).map(li).join('');$('hall').hidden=harsh.length<=hlim;
  const S=[...R.ends.keys()].find(i=>SID.has(i)),pr=`${norm(name)[0]}…${name.at(-1)}`;$('sid').hidden=way!=='ends';
- $('sid').innerHTML=S===undefined?`The siddur list has no verse for ${esc(pr)}.`:`The siddur’s verse for ${esc(pr)} is ${ref(S)}${V[S][4]===0?', which counts as harsh here':''}. <button data-s="${S}">Show it</button>`;
- $('all').hidden=shown.length<=lim;
+ $('sid').innerHTML=S===undefined?`The siddur list has no verse for ${esc(pr)}.`:`The siddur’s verse for ${esc(pr)} is ${ref(S)}${V[S][4]===0?', which is in the harsh section below':''}. <button data-s="${S}">Show it</button>`;
+ $('all').hidden=good.length<=lim;
  if(shown.length&&(!keep||!shown.includes(cur))){const p=picks.get(name)?.[0];stage(shown.includes(p)?p:firstOf(shown))}else if(cur>=0&&shown.length)stage(cur);
 }
-function run(reset){if(!ready||!norm(name))return;if(reset)lim=30;compute();if(reset&&!kept(way).length)way=wayFor()||way;draw()}
+function run(reset){if(!ready||!norm(name))return;if(reset)lim=hlim=30;compute();if(reset&&!kept(way).some(i=>V[i][4]>0))way=wayFor()||way;draw()}
 
 const parts=()=>{const h=$('he').value.trim();if(!h)return[];return NM.some(n=>spelt(n,h))?[h]:h.split(/[\s־-]+/).filter(x=>norm(x))};
 const uniq=()=>[...new Set(parts())],enOf=h=>known(h)?.en.split(',')[0]||'';
@@ -270,12 +275,12 @@ $('about-name').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const p=part
 $('keys').innerHTML=[...'אבגדהוזחטיכלמנסעפצקרשתךםןףץ'].map(c=>`<button data-k="${c}" lang="he">${c}</button>`).join('')+'<button data-k=" " style="width:88px;font-size:16px">Space</button><button data-k="<" style="width:88px;font-size:16px">Delete</button>';
 $('kb').onclick=()=>{const h=$('keys').hidden=!$('keys').hidden;$('kb').setAttribute('aria-expanded',!h);$('kb').classList.toggle('on',!h)};
 $('keys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;$('he').value=k==='<'?$('he').value.slice(0,-1):$('he').value+k;$('he').oninput()};
-$('ways').onclick=e=>{const b=e.target.closest('button');if(b){way=b.dataset.w;lim=30;draw()}};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){stage(+b.dataset.i);$('stage').scrollIntoView({block:'start'})}};
+$('ways').onclick=e=>{const b=e.target.closest('button');if(b){way=b.dataset.w;lim=hlim=30;draw()}};
+$('list').onclick=$('hlist').onclick=e=>{const b=e.target.closest('button');if(b){stage(+b.dataset.i);$('stage').scrollIntoView({block:'start'})}};
 $('sid').onclick=e=>{const k=e.target.dataset.s;if(k!=null){stage(+k);$('stage').scrollIntoView({block:'start'})}};
-$('all').onclick=()=>{lim+=60;draw(true)};
-let tm;$('word').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if($('word').value.trim())way='hint';lim=30;if(ready){compute();draw()}},250)};
-for(const i of['part','sort','kind'])$(i).onchange=()=>{lim=30;draw()};$('shem').onchange=()=>{draw(true);listSaved()};
+$('all').onclick=()=>{lim+=60;draw(true)};$('hall').onclick=()=>{hlim+=60;draw(true)};
+let tm;$('word').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if($('word').value.trim())way='hint';lim=hlim=30;if(ready){compute();draw()}},250)};
+for(const i of['part','sort'])$(i).onchange=()=>{lim=hlim=30;draw()};$('shem').onchange=()=>{draw(true);listSaved()};
 const step=d=>{if(!shown.length)return;const p=shown.indexOf(cur);stage(shown[(p+d+shown.length)%shown.length])};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('copy').onclick=async()=>{const t=cur<0?$('big').textContent+'\n'+$('eng').textContent+'\n'+$('ref').textContent:tidy(V[cur][3])+'\n'+(E[cur]||'')+'\n'+ref(cur);try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy',1600)};
