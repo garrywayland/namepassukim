@@ -72,8 +72,29 @@ with sync_playwright() as p:
     a = shot(); g.click('#pickv .pv:nth-child(1) [data-v="j"]'); assert shot() != a; g.click('#savename'); g.click('#pickv .pv:nth-child(1) [data-v="k"]'); assert shot() == a
     reload(); g.click('#nlist [data-o]'); g.wait_for_timeout(600); assert g.get_attribute('#pickv .pv:nth-child(1) [data-v="j"]', 'aria-pressed') == 'true'
     g.click('#pickv .pv:nth-child(1) [data-v="k"]')
-    # Hashem's name stays as chosen after going back for another verse
-    g.check('#cshem'); step(1); review(); assert g.is_checked('#cshem'); g.uncheck('#cshem')
+    # the English can be typed over, and the translations are still there to go back to
+    a = shot(); g.click('#pickv .pv:nth-child(2) [data-ed]'); was = g.input_value('#pickv textarea'); g.fill('#pickv textarea', 'My <b>own</b> words')
+    assert shot() != a and g.inner_text('#pickv .pv:nth-child(2) .tr .on') == 'My wording'
+    g.click('#savename'); reload(); review(); assert g.inner_text('#pickv .pv:nth-child(2) .tr .on') == 'My wording'
+    step(2); assert g.inner_text('#eng') == 'My <b>own</b> words'; review()
+    g.click('#pickv .pv:nth-child(2) [data-v="k"]'); assert shot() == a
+    g.click('#nlist [data-o]'); g.wait_for_timeout(600); assert g.inner_text('#pickv .pv:nth-child(2) .tr .on') == 'My wording'
+    g.click('#pickv .pv:nth-child(2) [data-ed]'); g.fill('#pickv textarea', ''); assert g.inner_text('#pickv .pv:nth-child(2) .tr .on') == 'Koren' and shot() == a
+    g.click('#nlist [data-x]'); g.click('#pickv .pv:nth-child(2) [data-ed]')
+    # Hashem's name is short unless asked for, and the choice is kept
+    assert not g.is_checked('#cshem') and 'יְהֹוָה' not in g.inner_text('#list'); g.check('#cshem'); step(1); assert g.is_checked('#shem')
+    reload(); assert g.is_checked('#shem'); name('Chaim'); assert 'ה׳' not in g.inner_text('#big') and 'יְהֹוָה' in g.inner_text('#big')
+    g.uncheck('#shem'); assert 'ה׳' in g.inner_text('#big') and 'יְהֹוָה' not in g.inner_text('#big')
+    # the other names are shortened too, and ordinary words that look like them are not
+    name('Gavriel'); big = lambda: g.evaluate("document.querySelector('#big').textContent.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '')")
+    assert 'אלקי' in big() and 'אלהי' not in big(), big(); g.check('#shem'); assert 'אלהי' in big(); g.uncheck('#shem')
+    # the list comes before the Previous and Next buttons
+    assert g.evaluate("!!(document.querySelector('#list').compareDocumentPosition(document.querySelector('#next')) & 4)")
+    name('Talia Bina Moshe')
+    for v in (first, second):
+        while not ref().startswith(v): g.click('#next')
+        g.click('#use')
+    g.click('#use'); g.wait_for_timeout(600)
     # saved, reopened after a reload, edited and removed
     want = rows(); assert len(want) == 3 and first in want[0] and second in want[1], want
     g.click('#savename'); assert 'Saved' in g.inner_text('#cmsg'); name('Golda'); reload(); g.click('#nlist [data-o]'); g.wait_for_timeout(600)
