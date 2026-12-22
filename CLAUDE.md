@@ -7,7 +7,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 
 - `index.html` in the root is **generated**. Edit `src/index.html` or `data/`, then build. Commit both.
 - One self-contained file: no framework, no CDN, no server, no API key. It must open from disk and work offline. Only the Sefaria button uses the network, and only when pressed.
-- `verses.json`, `english.json`, `siddur.json`, `lemmas.json` and `names.json` refer to verses by **row number**. Never add, remove or reorder rows in `verses.json`.
+- `verses.json`, `english.json` and the other translations, `siddur.json`, `lemmas.json` and `names.json` refer to verses by **row number**. Never add, remove or reorder rows in `verses.json`.
 - Keep the localStorage keys `vfn-saved`, `vfn-names` and `vfn-last` and their shapes, or migrate them. People have saved verses.
 - Escape all text put into HTML with `esc()`. Text from Sefaria goes through `plain()` and `textContent`.
 - Don't invent name meanings or spellings. Each meaning needs a source link in `s`; leave `m` out if none is found.
@@ -24,6 +24,7 @@ Live: https://garrywayland.github.io/namepassukim/ (GitHub Pages, branch `main`,
 - `src/index.html`: all markup, CSS and script. `/*FONTS*/`, `TANACH_DATA` and `STONE_JPG` are filled in by the build.
 - `data/verses.json`: 23,204 rows of `[book, chapter, verse, Hebrew, tone, score]`. Book is an index into the list `B` in the script. Tone: 0 harsh, 1 plain, 2 warm. Qere reading, no cantillation, Sefaria's verse numbering (Joshua 21:36-37 omitted, as Sefaria has no text there).
 - `data/english.json`: The Koren Jerusalem Bible, same row order, made by `tools/build_english.py` (needs the network; not part of a normal build). CC BY-NC: keep the credit on the page and on the download, and don't sell anything that uses it.
+- `data/jps.json`, `data/metsudah.json`, `data/silverstein.json`: other translations, same row order, also made by `tools/build_english.py`. JPS (1985, CC BY-NC) has every verse. Metsudah (CC BY: Torah, Judges, Samuel, I Kings, Megillot; II Kings left out because its licence is unknown) and Silverstein (CC BY: Torah, Ketuvim) are empty where there is no text. Each verse starts in Koren; `TR` holds the switched rows, `eng()` gives the text and `tr()` draws the switch. Kept in `vfn-last` as `t` and in `vfn-names` as a third item.
 - `data/siddur.json`: rows of the 106 verses in a modern siddur's list (pp. 718-720). Its footnote prints Psalms 77:7 for the resh-tav verse; the verse quoted is 77:17, which is what we use.
 - `data/names-source.json`: **edit names here.** `en` spellings (comma and space between), `he`, `alt` spellings, `m` meaning, `w` related Hebrew words shown to users, `strongs` numbers that find hint verses, `pin` verses to put first, `s` `[site, url]` sources, `bs` `[spelling, url]` in the Beit Shmuel.
 - `data/names.json`: generated from it.

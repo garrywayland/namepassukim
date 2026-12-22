@@ -1,8 +1,8 @@
 """src/index.html + data + fonts + img -> index.html, the single file that GitHub Pages serves."""
 import base64, gzip, json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
-data = {k: json.loads((R / f'data/{k}.json').read_text(encoding='utf-8')) for k in ('siddur', 'names', 'verses', 'english')}
-assert len(data['verses']) == len(data['english'])
+data = {k: json.loads((R / f'data/{k}.json').read_text(encoding='utf-8')) for k in ('siddur', 'names', 'verses', 'english', 'jps', 'metsudah', 'silverstein')}
+assert len(data['verses']) == len(data['english']) == len(data['jps']) == len(data['metsudah']) == len(data['silverstein'])
 z = base64.b64encode(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0)).decode()
 css = ''
 for fam, stem, ws in (('Assistant', 'assistant-latin', (400, 600, 700)), ('Noto Serif Hebrew', 'noto-serif-hebrew-hebrew', (500, 600))):

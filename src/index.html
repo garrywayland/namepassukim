@@ -61,6 +61,7 @@ header :focus-visible{outline-color:#fff}
 #eng{font-size:clamp(17px,2vw,20px);max-width:62ch;margin:10px auto 0;text-wrap:pretty}
 #ref{font-weight:700;margin-top:12px}.sid{display:inline-block;background:var(--field);color:#fff;font-size:13px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;margin-inline-start:8px;vertical-align:1px}#why{color:var(--soft);max-width:62ch;margin:2px auto 18px}
 #stage .row{justify-content:center}#stage .extra{margin-top:10px}#use{padding-inline:24px}
+.tr{display:inline-flex;max-width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;vertical-align:middle}.tr button{border:0;border-radius:0;font-size:14px;font-weight:400;min-height:38px;padding:4px clamp(7px,2vw,12px)}.tr button+button{border-inline-start:1px solid var(--line)}.tr button.on{font-weight:600}#etr{margin:10px 0 0}#list .tr,#hlist .tr{margin:0 10px 14px;justify-self:end}#list li,#hlist li{display:grid}#list li:has(.cur),#hlist li:has(.cur){background:var(--wash)}.pv{flex-wrap:wrap}.pv .tr{margin:0 0 6px 30px}
 #admire{width:100%;margin-top:12px}#full{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh;margin:auto}#full::backdrop{background:#000d}#full img{display:block;max-width:100vw;max-height:100dvh}#full button{position:fixed;top:12px;right:12px}
 .pv{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:4px 0}.pv small{color:var(--soft);display:block}#maker details{border-top:1px solid var(--line);padding-top:8px}#maker summary{cursor:pointer;min-height:32px}
 #live{max-width:820px;margin:22px auto 0;text-align:start;background:var(--wash);border-radius:8px;padding:18px 20px}
@@ -76,7 +77,7 @@ header :focus-visible{outline-color:#fff}
 <section id="stage" class="band"><div class="in">
 <h2 id="sh" tabindex="-1"></h2><div id="about-name"></div>
 <p id="big" lang="he"></p>
-<p id="eng"></p>
+<p id="eng"></p><div id="etr"></div>
 <p id="ref"></p><p id="why"></p>
 <div class="row"><button id="use" class="on">Use this verse</button></div>
 <div class="row extra"><button id="prev">Previous verse</button><button id="next">Next verse</button></div>
@@ -112,10 +113,10 @@ header :focus-visible{outline-color:#fff}
 .gh{font-size:20px;margin:22px 0 10px}.gn{color:var(--soft);max-width:75ch;margin-bottom:12px}#hs{margin-top:34px;padding-top:6px;border-top:4px solid var(--line)}
 #list,#hlist{list-style:none;margin:0;padding:0}
 #list li,#hlist li{border-top:1px solid var(--line)}
-#list button,#hlist button{width:100%;border:0;border-radius:0;background:none;text-align:start;font-weight:400;padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;align-items:start}
-#list button:hover,#list button.cur,#hlist button:hover,#hlist button.cur{background:var(--wash)}
+#list button[data-i],#hlist button[data-i]{width:100%;border:0;border-radius:0;background:none;text-align:start;font-weight:400;padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;align-items:start}
+#list button[data-i]:hover,#list button.cur,#hlist button[data-i]:hover,#hlist button.cur{background:var(--wash)}
 .vh{font-size:23px;line-height:1.65;text-align:start}.ve{font-size:16px;line-height:1.45}.ve strong{display:block}.ve i{font-style:normal;color:var(--soft)}
-@media(max-width:640px){#list button,#hlist button{grid-template-columns:minmax(0,1fr)}.names{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#list button[data-i],#hlist button[data-i]{grid-template-columns:minmax(0,1fr)}#list .tr,#hlist .tr{justify-self:start}.names{grid-template-columns:minmax(0,1fr)}}
 #all,#hall{margin-top:14px}
 </style>
 <section id="find" class="band"><div class="in">
@@ -149,7 +150,7 @@ header :focus-visible{outline-color:#fff}
 <p>The earliest known list of names with verses is in <em>Sefer Ben Zion</em> by R. Yosef ben Elimelech (Amsterdam, 1690). R. Yechiel Michel Epstein copied it into the end of his <em>Kitzur Shelah</em> (Fürth, usually dated 1683 or 1693), naming Ben Zion as his source, and added and dropped some verses.</p>
 <p>That is why siddurim credit the Shelah, though the Kitzur is a separate work. Later editions often left the passage out, which may be why the Lubavitcher Rebbe wrote that he couldn’t find it there. Siddurim that print a list include Baer’s <em>Avodat Yisrael</em> (Rödelheim, 1868, pp. 106–107), <em>Otzar HaTefillot</em> (Vilna, 1928, pp. 380–382) and ArtScroll (1984, pp. 924–926).</p></div>
 <div><p>Spelling decides the last letter. The Shulchan Aruch (<a href="https://www.sefaria.org/Shulchan_Arukh%2C_Even_HaEzer.129.34">Even HaEzer 129:34</a>) writes Hebrew women’s names with a final ה and other women’s names with א, and the Rema follows local pronunciation. Where it lists the name, this page shows the <em>Beit Shmuel</em>’s spelling. Use the spelling your family uses. This isn’t guidance for a get or ketubah.</p><p>It is said before the closing <span lang="he">יהיו לרצון</span>. Those with more than one name commonly say a verse for each. A verse that contains the name itself is also accepted, and some prefer it. This page searches all of Tanach afresh, and marks the 106 verses in one modern siddur’s list (pp. 718–720), which credits the Kitzur Shelah. Verses that hint at a name’s meaning are its own addition.</p>
-<p><small>Read more: <a href="https://www.sefaria.org/Rashi_on_Micah.6.9">Rashi on Micah 6:9</a>, <a href="https://sichos-in-english.com/books/letters-rebbe-3/119.htm">the Rebbe’s letter</a>, <a href="https://jewishpress.com/a-verse-for-your-name-part-ii/">Jewish Press</a>, <a href="https://schechter.edu/why-do-some-jews-recite-a-special-verse-at-the-end-of-the-amidah-responsa-in-a-moment-volume-4-issue-no-5-april-2010/">R. David Golinkin’s responsum</a>, <a href="http://onthemainline.blogspot.com/2012/01/on-source-of-merit-of-reciting-verses.html">On the Main Line</a>, <a href="https://www.chabad.org/library/article_cdo/aid/2451435/jewish/Names-Verses-and-Flaming-Hot-Rods.htm">Chabad.org</a>. Hebrew: Miqra according to the Masorah (CC BY-SA 3.0), qere reading, cantillation removed. English: <a href="https://www.korenpub.com/koren_en_usd/koren/tanakh-bible/the-koren-jerusalem-bible.html">The Koren Jerusalem Bible</a>, © Koren Publishers Jerusalem, from Sefaria (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, so not for sale). We write Hashem and G-d, and spell some names more simply. Which verses may be read as harsh is an AI interpretation for now: mostly an automatic check for words in an older translation, with some verses read one by one. Read a verse in context before choosing it.</small></p></div>
+<p><small>Read more: <a href="https://www.sefaria.org/Rashi_on_Micah.6.9">Rashi on Micah 6:9</a>, <a href="https://sichos-in-english.com/books/letters-rebbe-3/119.htm">the Rebbe’s letter</a>, <a href="https://jewishpress.com/a-verse-for-your-name-part-ii/">Jewish Press</a>, <a href="https://schechter.edu/why-do-some-jews-recite-a-special-verse-at-the-end-of-the-amidah-responsa-in-a-moment-volume-4-issue-no-5-april-2010/">R. David Golinkin’s responsum</a>, <a href="http://onthemainline.blogspot.com/2012/01/on-source-of-merit-of-reciting-verses.html">On the Main Line</a>, <a href="https://www.chabad.org/library/article_cdo/aid/2451435/jewish/Names-Verses-and-Flaming-Hot-Rods.htm">Chabad.org</a>. Hebrew: Miqra according to the Masorah (CC BY-SA 3.0), qere reading, cantillation removed. English: <a href="https://www.korenpub.com/koren_en_usd/koren/tanakh-bible/the-koren-jerusalem-bible.html">The Koren Jerusalem Bible</a>, © Koren Publishers Jerusalem, or if you switch a verse: <a href="https://jps.org/books/tanakh-the-holy-scriptures-blue/">Tanakh: The Holy Scriptures</a>, © 1985 The Jewish Publication Society, without its notes; the Metsudah Tanach, Metsudah Publications; or the translation by R. Shraga Silverstein, which follows Rashi and adds explanations in brackets. All are from Sefaria. Koren and JPS are (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, so not for sale; the other two are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We write Hashem and G-d, and spell some names more simply. Which verses may be read as harsh is an AI interpretation for now: mostly an automatic check for words in an older translation, with some verses read one by one. Read a verse in context before choosing it.</small></p></div>
 </div></section>
 
 <script type="text/plain" id="tanach">TANACH_DATA</script>
@@ -158,13 +159,17 @@ header :focus-visible{outline-color:#fff}
 const $=i=>document.getElementById(i),B='Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,I Samuel,II Samuel,I Kings,II Kings,Isaiah,Jeremiah,Ezekiel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Psalms,Proverbs,Job,Song of Songs,Ruth,Lamentations,Ecclesiastes,Esther,Daniel,Ezra,Nehemiah,I Chronicles,II Chronicles'.split(',');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'},norm=s=>s.replace(/[^א-ת]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]);
 const SID=new Set,badge=i=>SID.has(i)?'<span class="sid">Siddur</span>':'',PRE='[ומהבכלש]{0,3}';
-let V=[],E=[],NM=[],name='',label='',view='pick',last='',way='ends',R={},shown=[],cur=-1,lim=30,hlim=30,ready=false,saved=[],pick=null;
+let V=[],E=[],TX={},NM=[],name='',label='',view='pick',last='',way='ends',R={},shown=[],cur=-1,lim=30,hlim=30,ready=false,saved=[],pick=null;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},NOSAVE='Couldn’t save. This browser is blocking storage, or it’s full.';
 saved=get('vfn-saved',[]);
-// full names to download: {e: English, h: Hebrew, c: name on the page, v: [[one name, verse ref], ...]}
+// full names to download: {e: English, h: Hebrew, c: name on the page, v: [[one name, verse ref, translation if not Koren], ...]}
 let names=get('vfn-names',[]),pageName='';
 // verses chosen by hand for each part of the name: Hebrew name -> row numbers
 const picks=new Map,prune=()=>{const p=parts();pageName='';for(const h of[...picks.keys()])if(!p.includes(h))picks.delete(h)};
+// each verse is in Koren unless its row is in TR; tr() draws the switch, with only the translations that have the verse
+const ENG=[['k','Koren','The Koren Jerusalem Bible (CC BY-NC)'],['j','JPS','JPS Tanakh (CC BY-NC)'],['m','Metsudah','Metsudah (CC BY)'],['s','Silverstein','R. Shraga Silverstein (CC BY)']];
+const TR=new Map,inUse=i=>TR.get(i)||'k',eng=i=>TX[inUse(i)]?.[i]||'',setTr=(i,k)=>k&&k!=='k'&&TX[k]?.[i]?TR.set(i,k):TR.delete(i);
+const tr=i=>`<span class="tr" role="group" aria-label="Translation of ${ref(i)}" data-tr="${i}">${ENG.filter(([k])=>TX[k]?.[i]).map(([k,t])=>`<button data-t="${i}" data-v="${k}" class="${k===inUse(i)?'on':''}" aria-pressed="${k===inUse(i)}">${t}</button>`).join('')}</span>`;
 const ref=i=>`${B[V[i][0]]} ${V[i][1]}:${V[i][2]}`;
 const tidy=s=>$('shem').checked?s.replace(/י[\u05b0-\u05c7]*ה[\u05b0-\u05c7]*ו[\u05b0-\u05c7]*ה[\u05b0-\u05c7]*/g,'ה׳'):s;
 
@@ -227,7 +232,7 @@ function heb(i,k){ // highlighted Hebrew for verse i under way k
 const why=(i,k)=>{const o=[];if(R.ends.has(i))o.push(`Opens with ${name[0]} and closes with ${name.at(-1)}.`);if(R.inside.has(i))o.push('Contains the name’s letters as a word.');if(R.hint.has(i)){const n=info(),q=$('word').value.trim();o.push(q?`Hints at “${q}”.`:`Hints at “${n.m}”.`)}
  const h=R.hidden.get(i);if(h)o.push({r:'First letters of consecutive words spell the name.',f:'Last letters of consecutive words spell the name.',x:'The name runs across a word break.'}[h[0]]);if(!o.length&&R.letters.has(i))o.push(`Opens with ${name[0]} and contains every letter of the name.`);return o.join(' ')};
 
-function stage(i){cur=i;useText();const long=V[i].w.length>14;$('big').className=long?'long':'';$('big').innerHTML=heb(i,way);$('eng').textContent=E[i]||'';$('ref').innerHTML=ref(i)+(V[i][4]===0?' (may be read as harsh)':'')+badge(i);$('why').textContent=why(i,way);
+function stage(i){cur=i;useText();const long=V[i].w.length>14;$('big').className=long?'long':'';$('big').innerHTML=heb(i,way);$('eng').textContent=eng(i);$('eng').dataset.e=i;$('etr').innerHTML=tr(i);$('ref').innerHTML=ref(i)+(V[i][4]===0?' (may be read as harsh)':'')+badge(i);$('why').textContent=why(i,way);
  $('save').textContent=saved.some(s=>s.r===ref(i)&&s.h===name)?'Saved':'Save for later';$('live').hidden=true;$('live').innerHTML='';$('more').classList.remove('on');
  document.querySelectorAll('#list button,#hlist button').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i))}
 
@@ -237,7 +242,7 @@ function draw(keep){
  $('ways').innerHTML=WAYS.map(w=>`<button data-w="${w[0]}" class="${w[0]===way?'on':''}" aria-pressed="${w[0]===way}"><span>${w[1]}</span><b>${kept(w[0]).length.toLocaleString('en-GB')}</b></button>`).join('');
  const all=kept(way).sort($('sort').value==='short'?(a,b)=>V[a].w.length-V[b].w.length||a-b:(a,b)=>a-b),good=all.filter(i=>V[i][4]>0),harsh=all.filter(i=>V[i][4]===0);shown=[...good,...harsh];
  $('tip').textContent=WAYS.find(w=>w[0]===way)[2]();
- const li=i=>`<li><button data-i="${i}"><span class="vh" lang="he">${heb(i,way)}</span><span class="ve"><strong>${ref(i)}${badge(i)}</strong>${esc(E[i]||'')}${way!=='ends'&&R.ends.has(i)?' <i>Also fits first and last letter.</i>':''}</span></button></li>`,num=a=>a.length.toLocaleString('en-GB');
+ const li=i=>`<li><button data-i="${i}"><span class="vh" lang="he">${heb(i,way)}</span><span class="ve"><strong>${ref(i)}${badge(i)}</strong><span data-e="${i}">${esc(eng(i))}</span>${way!=='ends'&&R.ends.has(i)?' <i>Also fits first and last letter.</i>':''}</span></button>${tr(i)}</li>`,num=a=>a.length.toLocaleString('en-GB');
  $('gh').textContent=`Neutral or positive (${num(good)})`;$('hh').textContent=`May be read as harsh (${num(harsh)})`;$('hs').hidden=!harsh.length;
  $('list').innerHTML=good.slice(0,lim).map(li).join('')||`<li style="padding:16px 0">${way==='hint'&&!info()?.m&&!$('word').value.trim()?'Type a hint word above to search for one.':harsh.length?'None here. See the section below, or try another way of matching.':'No verses match. Try another way of matching.'}</li>`;
  $('hlist').innerHTML=harsh.slice(0,hlim).map(li).join('');$('hall').hidden=harsh.length<=hlim;
@@ -264,7 +269,7 @@ const top_=()=>{$('steps').scrollIntoView({block:'start'});$(view==='pick'?'sh':
 function goName(h){name=h;setHe();const i=picks.get(h)?.[0];if(ready&&i!=null)stage(i);top_()}
 const find=q=>{q=q.trim().toLowerCase();return q&&NM.find(n=>n.en.toLowerCase().split(', ').includes(q))};
 function setHe(){const p=parts();if(!p.length)return;if(!p.includes(name))name=p[0];const m=known(name),en=$('en').value.trim();label=p.length>1?(m?m.en.split(',')[0]:name):en||name;if(name!==last){last=name;way='ends';$('word').value='';cur=-1}show('pick');aboutName();remember();run(true)}
-function remember(){if(ready)put('vfn-last',{en:$('en').value,he:$('he').value,p:[...picks].map(([h,a])=>[h,a.map(ref)])});else put('vfn-last',{en:$('en').value,he:$('he').value})}
+function remember(){if(ready)put('vfn-last',{en:$('en').value,he:$('he').value,p:[...picks].map(([h,a])=>[h,a.map(ref)]),t:[...TR].map(([i,k])=>[ref(i),k])});else put('vfn-last',{en:$('en').value,he:$('he').value})}
 $('en').oninput=()=>{const v=$('en').value.trim();if(!v){$('msg').textContent='';return}const one=find(v),bits=one?[one]:v.split(/\s+/).map(find);
  if(bits.every(Boolean)){$('msg').textContent='';$('he').value=bits.map(b=>b.he).join(' ');prune();name=bits[0].he;$('word').value='';setHe()}else{const no=v.split(/\s+/).filter((_,k)=>!bits[k]);$('msg').textContent=`I don’t know the spelling “${no.join(' ')}”. Type the full name in Hebrew.`}};
 $('he').oninput=()=>{const p=parts();$('msg').textContent='';if(!p.length)return;const kn=p.map(known);if(kn.every(Boolean))$('en').value=kn.map(k=>k.en.split(', ').find(y=>$('en').value.toLowerCase().includes(y.toLowerCase()))||k.en.split(',')[0]).join(' ');else if(find($('en').value)&&norm(find($('en').value).he)[0]!==norm(p[0])[0])$('en').value='';prune();name=p[0];setHe()};
@@ -276,14 +281,18 @@ $('keys').innerHTML=[...'אבגדהוזחטיכלמנסעפצקרשתךםןףץ'
 $('kb').onclick=()=>{const h=$('keys').hidden=!$('keys').hidden;$('kb').setAttribute('aria-expanded',!h);$('kb').classList.toggle('on',!h)};
 $('keys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;$('he').value=k==='<'?$('he').value.slice(0,-1):$('he').value+k;$('he').oninput()};
 $('ways').onclick=e=>{const b=e.target.closest('button');if(b){way=b.dataset.w;lim=hlim=30;draw()}};
-$('list').onclick=$('hlist').onclick=e=>{const b=e.target.closest('button');if(b){stage(+b.dataset.i);$('stage').scrollIntoView({block:'start'})}};
+$('list').onclick=$('hlist').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){stage(+b.dataset.i);$('stage').scrollIntoView({block:'start'})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const i=+b.dataset.t,v=b.dataset.v;setTr(i,v);
+ document.querySelectorAll(`[data-e="${i}"]`).forEach(x=>x.textContent=eng(i));
+ document.querySelectorAll(`[data-tr="${i}"] button`).forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+ remember();if(view==='review')paint()});
 $('sid').onclick=e=>{const k=e.target.dataset.s;if(k!=null){stage(+k);$('stage').scrollIntoView({block:'start'})}};
 $('all').onclick=()=>{lim+=60;draw(true)};$('hall').onclick=()=>{hlim+=60;draw(true)};
 let tm;$('word').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if($('word').value.trim())way='hint';lim=hlim=30;if(ready){compute();draw()}},250)};
 for(const i of['part','sort'])$(i).onchange=()=>{lim=hlim=30;draw()};$('shem').onchange=()=>{draw(true);listSaved()};
 const step=d=>{if(!shown.length)return;const p=shown.indexOf(cur);stage(shown[(p+d+shown.length)%shown.length])};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('copy').onclick=async()=>{const t=cur<0?$('big').textContent+'\n'+$('eng').textContent+'\n'+$('ref').textContent:tidy(V[cur][3])+'\n'+(E[cur]||'')+'\n'+ref(cur);try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy',1600)};
+$('copy').onclick=async()=>{const t=cur<0?$('big').textContent+'\n'+$('eng').textContent+'\n'+$('ref').textContent:tidy(V[cur][3])+'\n'+eng(cur)+'\n'+ref(cur);try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy',1600)};
 
 function listSaved(){$('slist').innerHTML=saved.length?saved.map((s,k)=>`<li><strong>${esc(s.n)} <span lang="he">${esc(s.h)}</span>, ${esc(s.r)}${badge(byRef(s.r))}</strong><button data-x="${k}">Remove</button><p class="vh" lang="he">${esc(tidy(s.t))}</p></li>`).join(''):names.length?'':'<li style="border:0;padding:0">Nothing saved yet. Names you save stay in this browser, so you can keep one for each person in the family.</li>'}
 $('save').onclick=()=>{if(cur<0)return;const r=ref(cur),k=saved.findIndex(s=>s.r===r&&s.h===name);if(k>=0)saved.splice(k,1);else saved.push({n:label,h:name,r,t:V[cur][3]});const ok=put('vfn-saved',saved);listSaved();$('save').textContent=!ok?'Couldn’t save':k>=0?'Save for later':'Saved'};
@@ -299,7 +308,7 @@ function gather(){const P=uniq(),o=[],put=(h,i,on,sug)=>{if(i>=0&&!o.some(x=>x.h
  for(const h of P){const pk=picks.get(h);if(pk?.length)pk.forEach(i=>put(h,i,true));else put(h,suggest(h),!pk,true);mine(h).forEach(i=>put(h,i,false))}
  for(const[h,ix]of picks)if(!P.includes(h))ix.forEach(i=>put(h,i,true));
  for(const s of saved)if(!P.includes(s.h)){const i=byRef(s.r);if(i!=null)put(s.h,i,false)}
- items=o;const row=(x,k)=>`<div class="pv"><label class="c"><input type="checkbox" data-k="${k}"${x.on?' checked':''}><span><span lang="he">${esc(x.h)}</span>, ${ref(x.i)}${badge(x.i)}${x.sug?'<small>Suggested. You haven’t chosen this one yet.</small>':''}</span></label>${P.includes(x.h)?`<button data-n="${esc(x.h)}">Change</button>`:''}</div>`;
+ items=o;const row=(x,k)=>`<div class="pv"><label class="c"><input type="checkbox" data-k="${k}"${x.on?' checked':''}><span><span lang="he">${esc(x.h)}</span>, ${ref(x.i)}${badge(x.i)}${x.sug?'<small>Suggested. You haven’t chosen this one yet.</small>':''}</span></label>${P.includes(x.h)?`<button data-n="${esc(x.h)}">Change</button>`:''}${tr(x.i)}</div>`;
  const all=o.map((x,k)=>[x,row(x,k)]),rest=all.filter(([x])=>!P.includes(x.h));
  $('pickv').innerHTML=P.map(h=>all.filter(([x])=>x.h===h).map(a=>a[1]).join('')||`<div class="pv"><span><span lang="he">${esc(h)}</span><small>No verse chosen yet</small></span><button data-n="${esc(h)}">Choose</button></div>`).join('')+(rest.length?`<details${rest.some(([x])=>x.on)?' open':''}><summary>Add a verse saved for another name</summary>${rest.map(a=>a[1]).join('')}</details>`:'')}
 const shem=t=>$('cshem').checked?t.replace(/י[\u05b0-\u05c7]*ה[\u05b0-\u05c7]*ו[\u05b0-\u05c7]*ה[\u05b0-\u05c7]*/g,'ה׳'):t;
@@ -327,7 +336,7 @@ function paint(){const cv=$('cv'),W=SIZES[$('csize').value][0],H=Math.round(W*1.
      let X2=X;for(const q of seg){g.fillStyle=q.hot?T:K;g.fillText(q.q,X2,(base+y)*u);X2-=g.measureText(q.q).width}
      X-=g.measureText(t.t).width+(t.j?0:sp)}}
    g.direction='ltr';g.textAlign='center';
-   if($('ceng').checked){put(18);font(400,30*z,EF);for(const ln of wrap((E[x.i]||'').split(' ').map(t=>({t})),g.measureText(' ').width,MW*.96)){put(40);if(go){g.fillStyle=K;g.fillText(ln.map(t=>t.t).join(' '),W/2,(base+y)*u)}}}
+   if($('ceng').checked){put(18);font(400,30*z,EF);for(const ln of wrap(eng(x.i).split(' ').map(t=>({t})),g.measureText(' ').width,MW*.96)){put(40);if(go){g.fillStyle=K;g.fillText(ln.map(t=>t.t).join(' '),W/2,(base+y)*u)}}}
    font(700,30*z,EF);put(50);if(go){g.fillStyle=K;g.fillText(ref(x.i),W/2,(base+y)*u)}});
   return y};
  // name and meaning
@@ -339,7 +348,7 @@ function paint(){const cv=$('cv'),W=SIZES[$('csize').value][0],H=Math.round(W*1.
  const how=$('chow').checked,cred=$('ceng').checked&&on.length,bot=how?1268:cred?1304:1318,room=bot-top;let z=1.4;while(z>.3&&flow(z,0)>room)z-=.02;if(on.length)flow(z,top+Math.max(0,(room-flow(z,0))*.42));
  if(how){g.fillStyle='#4a5160';g.textAlign='center';g.direction='ltr';font(400,21,EF);g.fillText(many?'Say one verse for each name at the end of the Amidah, before Yihyu leratzon':'Said at the end of the Amidah, before Yihyu leratzon',M,(cred?1302:1312)*u)}
  // the licence asks for a credit wherever the English is printed
- if(cred){g.fillStyle='#4a5160';g.textAlign='center';g.direction='ltr';font(400,15,EF);g.fillText('English: The Koren Jerusalem Bible (CC BY-NC), adapted',M,1332*u)}
+ if(cred){g.fillStyle='#4a5160';g.textAlign='center';g.direction='ltr';font(400,15,EF);const by='English, adapted: '+ENG.filter(([k])=>on.some(x=>inUse(x.i)===k)).map(x=>x[2]).join(', ');let cz=15;while(g.measureText(by).width>850*u&&cz>8)font(400,cz-=.5,EF);g.fillText(by,M,1332*u)}
  const ok=on.length>0;for(const b of['jpg','pdf','share','savename','admire'])$(b).disabled=!ok;missing=uniq().filter(h=>!on.some(x=>x.h===h));$('cmsg').textContent=!ok?'Choose at least one verse.':missing.length?`No verse is included for ${missing.join(', ')}.`:z<.5?'That is a lot of text for one page. Try A4 or fewer verses.':''}
 const fname=x=>'verse-'+(($('en').value.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'for-your-name'))+'.'+x;
 const jpgBlob=()=>new Promise((y,n)=>$('cv').toBlob(b=>b?y(b):n(Error('jpg')),'image/jpeg',.93));
@@ -363,12 +372,12 @@ for(const i of['csize','ceng','chow'])$(i).onchange=paint;$('cshem').onchange=()
 
 // Full names, saved with their verses so the download can be made again
 function listNames(){$('nlist').innerHTML=names.map((s,k)=>`<li><strong>${esc(s.e)} <span lang="he">${esc(s.c||s.h)}</span></strong><div class="row"><button data-o="${k}">Open</button><button data-x="${k}">Remove</button></div><p>${s.v.map(([h,r])=>`<span lang="he">${esc(h)}</span>, ${esc(r)}${badge(byRef(r))}`).join('<br>')}</p></li>`).join('');listSaved()}
-function saveName(say){if(!ready||!parts().length)return;gather();const v=items.filter(x=>x.on).map(x=>[x.h,ref(x.i)]);if(!v.length)return;
+function saveName(say){if(!ready||!parts().length)return;gather();const v=items.filter(x=>x.on).map(x=>[x.h,ref(x.i),...(TR.has(x.i)?[TR.get(x.i)]:[])]);if(!v.length)return;
  const h=$('he').value.trim(),n={e:$('en').value.trim(),h,c:pageName&&pageName!==h?pageName:'',v},k=names.findIndex(s=>s.h===h);if(k>=0)names[k]=n;else names.push(n);const ok=put('vfn-names',names);listNames();say(ok)}
 $('savename').onclick=()=>saveName(ok=>$('cmsg').textContent=ok?'Saved. It’s under “Saved names and verses” further down.':NOSAVE);
 $('nlist').onclick=e=>{const{x,o}=e.target.dataset;if(x!=null){names.splice(+x,1);put('vfn-names',names);listNames();$('nmsg').textContent='Removed.';return}
  if(o==null||!ready)return;const s=names[+o];$('nmsg').textContent='';$('msg').textContent='';$('en').value=s.e;$('he').value=s.h;$('word').value='';picks.clear();pageName=s.c||'';for(const h of parts())picks.set(h,[]);
- for(const[h,r]of s.v){const i=byRef(r);if(i!=null)picks.set(h,[...(picks.get(h)||[]),i])}
+ for(const[h,r,t]of s.v){const i=byRef(r);if(i!=null)setTr(i,t);if(i!=null)picks.set(h,[...(picks.get(h)||[]),i])}
  name=parts()[0];setHe();show('review');top_()};
 listNames();
 
@@ -397,11 +406,11 @@ $('more').onclick=async()=>{const L=$('live');if(cur<0)return;if(!L.hidden){L.hi
 
 async function unpack(){const b=Uint8Array.from(atob($('tanach').textContent),c=>c.charCodeAt(0));$('tanach').remove();return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
 (async()=>{try{
- const d=await unpack(),sd=d.siddur;NM=d.names;V=d.verses;E=d.english;
+ const d=await unpack(),sd=d.siddur;NM=d.names;V=d.verses;E=d.english;TX={k:E,j:d.jps,m:d.metsudah,s:d.silverstein};
  sd.forEach(i=>SID.add(i));listNames();
  for(const v of V){v.w=v[3].split(/[ ־]+/).map(norm).filter(Boolean);v.s=v.w.join('');v.r=v.w.map(w=>w[0]).join('');v.f=v.w.map(w=>w.at(-1)).join('')}
  $('known').innerHTML=NM.flatMap(n=>n.en.split(', ')).sort().map(n=>`<option value="${esc(n)}">`).join('');
- const go=d=>{const s=d?.he?d:get('vfn-last',null);if(s?.he){$('en').value=s.en||'';$('he').value=s.he;name=parts()[0]||name;for(const[h,a]of s.p||[])if(parts().includes(h)){const x=a.map(byRef).filter(i=>i!=null);if(x.length)picks.set(h,x)}}if(d?.way)way=d.way;if(d?.word)$('word').value=d.word;ready=true;setHe();const i=picks.get(name)?.[0];if(i!=null)stage(i)};
+ const go=d=>{const s=d?.he?d:get('vfn-last',null);if(s?.he){(s.t||[]).forEach(([r,k])=>{const i=byRef(r);if(i!=null)setTr(i,k)});$('en').value=s.en||'';$('he').value=s.he;name=parts()[0]||name;for(const[h,a]of s.p||[])if(parts().includes(h)){const x=a.map(byRef).filter(i=>i!=null);if(x.length)picks.set(h,x)}}if(d?.way)way=d.way;if(d?.word)$('word').value=d.word;ready=true;setHe();const i=picks.get(name)?.[0];if(i!=null)stage(i)};
  go();
 }catch(e){$('msg').textContent='The verse list couldn’t be opened.';$('list').innerHTML='<li style="padding:16px 0">The verse list couldn’t be opened. Try an up-to-date Chrome, Edge, Firefox or Safari.</li>'}})();
 }

@@ -25,10 +25,22 @@ with sync_playwright() as p:
     assert 'Psalms 140:6' in g.inner_text('#sid')
     assert g.inner_text('#eng').startswith('She perceives that') and 'Koren Jerusalem Bible' in g.content() and 'perceiveth' not in g.content()
     # two sections in Tanach order, harsh ones underneath; the siddur's verse is suggested unless it is harsh
-    order = lambda l: g.evaluate("l => [...document.querySelectorAll(l + ' button')].map(b => +b.dataset.i)", l)
+    order = lambda l: g.evaluate("l => [...document.querySelectorAll(l + ' button[data-i]')].map(b => +b.dataset.i)", l)
     for l in ('#list', '#hlist'): assert len(order(l)) > 1 and order(l) == sorted(order(l)), l
     assert 'Psalms 140:6' in g.inner_text('#hlist') and 'Psalms 140:6' not in g.inner_text('#list') and 'AI interpretation' in g.inner_text('#hs')
     name('Chaim'); assert ref().startswith('Psalms 34:8') and 'Siddur' in ref(), ref()
+    # any verse can be switched between Koren and the modern JPS, in the list and at the top alike
+    name('Gavriel'); i = g.evaluate("[...document.querySelectorAll('#list button[data-i]')].find(b => b.innerText.includes('II Samuel 5:2')).dataset.i")
+    line = lambda: g.inner_text(f'#list [data-e="{i}"]')
+    assert 'thou wast he' in line(); at = ref(); g.click(f'#list [data-t="{i}"][data-v="j"]'); assert 'it was you who led' in line() and ref() == at
+    g.click(f'#list button[data-i="{i}"]'); assert 'it was you who led' in g.inner_text('#eng')
+    g.click('#etr [data-v="k"]'); assert 'thou wast he' in g.inner_text('#eng') and 'thou wast he' in line()
+    # Metsudah and Silverstein are offered only where they have the verse
+    opts = lambda i: g.evaluate("i => [...document.querySelectorAll(`#list [data-tr='${i}'] button`)].map(b => b.innerText)", i)
+    assert opts(i) == ['Koren', 'JPS', 'Metsudah'], opts(i)
+    g.click(f'#list [data-t="{i}"][data-v="m"]'); assert 'Yisroel, and Hashem said to you' in line(), line()
+    psalm = g.evaluate("[...document.querySelectorAll('#list button[data-i]')].find(b => b.innerText.includes('Psalms 71:22')).dataset.i"); assert opts(psalm) == ['Koren', 'JPS', 'Silverstein']
+    isaiah = g.evaluate("[...document.querySelectorAll('#list button[data-i]')].find(b => b.innerText.includes('Isaiah 47:4')).dataset.i"); assert opts(isaiah) == ['Koren', 'JPS']
     # Rachel weeping for her children is a sad verse, but it is the one people know for the name
     name('Rachel'); g.click('[data-w=inside]'); assert ref() == 'Jeremiah 31:15', ref()
     # a new name starts again at first and last letter
@@ -57,6 +69,9 @@ with sync_playwright() as p:
         f = pathlib.Path(tempfile.mkdtemp()) / d.value.suggested_filename; d.value.save_as(f)
         assert 'Talia-Bina-Moshe' in f.name and f.read_bytes().startswith(sig) and f.stat().st_size > 50000, f
     g.click('#admire'); g.wait_for_selector('#full img'); assert g.is_visible('#full'); g.click('#full button'); assert not g.is_visible('#full')
+    a = shot(); g.click('#pickv .pv:nth-child(1) [data-v="j"]'); assert shot() != a; g.click('#savename'); g.click('#pickv .pv:nth-child(1) [data-v="k"]'); assert shot() == a
+    reload(); g.click('#nlist [data-o]'); g.wait_for_timeout(600); assert g.get_attribute('#pickv .pv:nth-child(1) [data-v="j"]', 'aria-pressed') == 'true'
+    g.click('#pickv .pv:nth-child(1) [data-v="k"]')
     # Hashem's name stays as chosen after going back for another verse
     g.check('#cshem'); step(1); review(); assert g.is_checked('#cshem'); g.uncheck('#cshem')
     # saved, reopened after a reload, edited and removed
